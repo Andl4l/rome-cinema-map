@@ -1031,6 +1031,30 @@ html[data-theme='dark'] .leaflet-control-attribution a {
   right: 8px;
 }
 
+.carousel-kind {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  color: #fff;
+  pointer-events: none;
+  letter-spacing: 0.01em;
+}
+
+.carousel-kind-scene {
+  background: rgba(184, 58, 45, 0.88);
+  border: 1px solid rgba(255, 224, 180, 0.45);
+}
+
+.carousel-kind-place {
+  background: rgba(24, 18, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
 .carousel-counter {
   position: absolute;
   left: 8px;

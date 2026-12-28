@@ -43,6 +43,8 @@ export const UI_STRINGS = {
     btnGmaps: 'Открыть в Google Maps',
     btnKp: 'Кинопоиск ↗',
     btnZoomPhoto: '⤢ Фото',
+    photoKindScene: '🎬 Кадр / съёмки',
+    photoKindPlace: '📍 Место в Риме',
     prevSpot: '← Пред. точка',
     nextSpot: 'След. точка →',
     watchedBadge: (r, d) =>
@@ -133,6 +135,8 @@ export const UI_STRINGS = {
     btnGmaps: 'Open in Google Maps',
     btnKp: 'Kinopoisk ↗',
     btnZoomPhoto: '⤢ Photo',
+    photoKindScene: '🎬 Film Scene',
+    photoKindPlace: '📍 Real Place',
     prevSpot: '← Prev spot',
     nextSpot: 'Next spot →',
     watchedBadge: (r, d) =>

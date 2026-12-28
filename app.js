@@ -3,6 +3,7 @@ import { LOCATION_PHOTOS } from './data/photos.js';
 import { UI_STRINGS } from './data/i18n.js';
 import { FILMS_EN, HONORARY_EN, LOCATIONS_EN } from './data/translations_en.js';
 import { ROUTES, buildGoogleMapsRouteUrl } from './data/routes.js';
+import { initAnalytics, trackEvent } from './data/analytics.js';
 
 const ROME_CENTER = [41.896, 12.482];
 const ROME_ZOOM = 13;
@@ -293,12 +294,27 @@ function makePinIcon(color, isSelected) {
   });
 }
 
+function getPhotoCaption(photo, fallback = '') {
+  if (!photo) return fallback;
+  if (photo.caption && typeof photo.caption === 'object') {
+    return photo.caption[state.lang] || photo.caption.ru || photo.caption.en || fallback;
+  }
+  return photo.caption || fallback;
+}
+
+function getPhotoKindLabel(photo) {
+  const s = t();
+  return photo?.kind === 'scene' ? s.photoKindScene : s.photoKindPlace;
+}
+
 function buildCarouselHtml(photos, currentIdx, altFallback) {
   if (!photos.length) return '';
   const safeIdx = ((currentIdx % photos.length) + photos.length) % photos.length;
   const current = photos[safeIdx];
   const hasMulti = photos.length > 1;
   const strings = t();
+  const capText = getPhotoCaption(current, altFallback);
+  const kindClass = current.kind === 'scene' ? 'carousel-kind-scene' : 'carousel-kind-place';
 
   return `
     <div class="photo-carousel">
@@ -306,10 +322,11 @@ function buildCarouselHtml(photos, currentIdx, altFallback) {
         <img
           class="carousel-main-img"
           src="${escapeHtml(current.url)}"
-          alt="${escapeHtml(current.caption || altFallback)}"
+          alt="${escapeHtml(capText)}"
           loading="lazy"
           onerror="this.closest('.photo-carousel').style.display='none'"
         />
+        <span class="carousel-kind ${kindClass}">${escapeHtml(getPhotoKindLabel(current))}</span>
         ${
           hasMulti
             ? `
@@ -321,7 +338,7 @@ function buildCarouselHtml(photos, currentIdx, altFallback) {
         }
         <button type="button" class="carousel-zoom">${escapeHtml(strings.btnZoomPhoto)}</button>
       </div>
-      ${current.caption ? `<p class="carousel-caption">${escapeHtml(current.caption)}</p>` : ''}
+      ${capText ? `<p class="carousel-caption">${escapeHtml(capText)}</p>` : ''}
       ${
         hasMulti
           ? `
@@ -335,7 +352,7 @@ function buildCarouselHtml(photos, currentIdx, altFallback) {
               data-thumb-idx="${i}"
               aria-current="${i === safeIdx ? 'true' : 'false'}"
             >
-              <img src="${escapeHtml(ph.url)}" alt="${escapeHtml(ph.caption || altFallback)}" loading="lazy" />
+              <img src="${escapeHtml(ph.url)}" alt="${escapeHtml(getPhotoCaption(ph, altFallback))}" loading="lazy" />
             </button>
           `
             )
@@ -354,15 +371,21 @@ function wireCarousel(container, photos, getIndex, setIndex, targetName) {
     const safe = ((newIdx % photos.length) + photos.length) % photos.length;
     setIndex(safe);
     const cur = photos[safe];
+    const capText = getPhotoCaption(cur, '');
     const img = container.querySelector('.carousel-main-img');
     const counter = container.querySelector('.carousel-counter');
     const cap = container.querySelector('.carousel-caption');
+    const kind = container.querySelector('.carousel-kind');
     if (img) {
       img.src = cur.url;
-      img.alt = cur.caption || '';
+      img.alt = capText;
     }
     if (counter) counter.textContent = `${safe + 1} / ${photos.length}`;
-    if (cap) cap.textContent = cur.caption || '';
+    if (cap) cap.textContent = capText;
+    if (kind) {
+      kind.textContent = getPhotoKindLabel(cur);
+      kind.className = `carousel-kind ${cur.kind === 'scene' ? 'carousel-kind-scene' : 'carousel-kind-place'}`;
+    }
     container.querySelectorAll('.carousel-thumb').forEach((btn, i) => {
       btn.classList.toggle('is-active', i === safe);
       btn.setAttribute('aria-current', i === safe ? 'true' : 'false');
@@ -388,9 +411,10 @@ function openLightbox(photos, idx, targetName) {
   state.lightboxIdx = ((idx % photos.length) + photos.length) % photos.length;
   state.lightboxTarget = targetName;
   const cur = photos[state.lightboxIdx];
+  const capText = getPhotoCaption(cur, '');
   dom.lightboxImg.src = cur.url;
-  dom.lightboxImg.alt = cur.caption || '';
-  dom.lightboxCaption.textContent = `${state.lightboxIdx + 1} / ${photos.length} · ${cur.caption || ''}`;
+  dom.lightboxImg.alt = capText;
+  dom.lightboxCaption.textContent = `${state.lightboxIdx + 1} / ${photos.length} · ${getPhotoKindLabel(cur)} · ${capText}`;
   const showNav = photos.length > 1;
   dom.lightboxPrev.hidden = !showNav;
   dom.lightboxNext.hidden = !showNav;
@@ -881,6 +905,7 @@ function renderCinemaAll({ fitMap = false } = {}) {
 function selectLocation(locId, { fly = true, scrollToMap = false } = {}) {
   const loc = LOCATIONS.find((l) => l.id === locId);
   if (!loc) return;
+  trackEvent('open_location', { id: locId, film: loc.filmId });
   if (state.viewMode === 'table') setViewMode('both');
   state.selectedLocationId = locId;
   state.carouselIndex = 0;
@@ -942,6 +967,7 @@ function renderRouteCards() {
       state.selectedRouteId = btn.dataset.routeId;
       state.selectedCheckpointIdx = 0;
       state.routeCarouselIndex = 0;
+      trackEvent('select_route', { route: state.selectedRouteId });
       renderRoutesAll({ fit: true });
     });
   });
@@ -1134,6 +1160,7 @@ function renderRoutesAll({ fit = false } = {}) {
 
 function switchSection(section) {
   state.activeSection = section;
+  trackEvent('switch_section', { section });
   const isCinema = section === 'cinema';
   dom.cinemaSection.hidden = !isCinema;
   dom.cinemaHeaderControls.hidden = !isCinema;
@@ -1169,6 +1196,7 @@ dom.langSwitch.addEventListener('click', (e) => {
   if (state.activeSection === 'routes') {
     renderRoutesAll({ fit: false });
   }
+  trackEvent('switch_lang', { lang: state.lang });
 });
 
 dom.themeToggle.addEventListener('click', () => {
@@ -1178,6 +1206,7 @@ dom.themeToggle.addEventListener('click', () => {
     localStorage.setItem('rome_cinema_theme', state.themePref);
   } catch {}
   applyTheme();
+  trackEvent('switch_theme', { theme: state.themePref });
 });
 
 systemDarkMq.addEventListener('change', () => {
@@ -1188,6 +1217,7 @@ dom.watchFilter.addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-watch]');
   if (!btn) return;
   state.watchFilter = btn.dataset.watch;
+  trackEvent('watch_filter', { filter: state.watchFilter });
   if (state.selectedFilmId !== 'all') {
     const film = FILMS.find((f) => f.id === state.selectedFilmId);
     if (film && !matchesWatchFilter(film)) state.selectedFilmId = 'all';
@@ -1211,6 +1241,7 @@ dom.filmChips.addEventListener('click', (e) => {
   if (!btn) return;
   const filmId = btn.dataset.film;
   state.selectedFilmId = filmId;
+  trackEvent('select_film', { film: filmId });
   if (state.selectedLocationId) {
     const current = LOCATIONS.find((l) => l.id === state.selectedLocationId);
     if (filmId !== 'all' && current && current.filmId !== filmId) state.selectedLocationId = null;
@@ -1302,7 +1333,18 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href]');
+  if (!link) return;
+  if (link.href.includes('youtube.com')) {
+    trackEvent('open_youtube', { url: link.href });
+  } else if (link.href.includes('google.com/maps')) {
+    trackEvent('open_gmaps', { url: link.href });
+  }
+});
+
 // ===== INIT =====
+initAnalytics();
 applyStaticStrings();
 renderHonoraryDialog();
 renderCinemaAll({ fitMap: false });

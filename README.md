@@ -26,8 +26,17 @@
 - `data/translations_en.js` — английский перевод всех фильмов, локаций и заметок
 - `data/i18n.js` — строки интерфейса RU / EN
 - `data/routes.js` — 4 пеших маршрута (24 чекпоинта) и генератор ссылки Google Maps
-- `data/photos.js` — фото всех 50 локаций/чекпоинтов (сгенерировано `scripts/fetch_photos.py`)
-- `scripts/fetch_photos.py` — скрипт обновления фотографий из Wikipedia/Wikimedia REST API
+- `data/photos.js` — фото всех 50 локаций/чекпоинтов (для кинолокаций первым слайдом идёт кадр из сцены, далее — современные фото места)
+- `data/analytics.js` — готовый модуль аналитики посетителей (Яндекс.Метрика, GoatCounter, Google Analytics 4)
+- `scripts/fetch_photos.py` — скрипт обновления фотографий и кадров из сцен
+
+## Аналитика посетителей
+GitHub Pages — статический хостинг, поэтому собственных логов посетителей у него нет. В `data/analytics.js` уже встроен готовый трекер событий (`open_location`, `select_film`, `watch_filter`, `switch_section`, `select_route`, `switch_lang`, `switch_theme`, `open_youtube`, `open_gmaps`).
+
+Чтобы включить сбор статистики и смотреть визиты в личном кабинете, зарегистрируй бесплатный счётчик в любом из трёх сервисов и впиши ID в `data/analytics.js`:
+1. **Яндекс.Метрика** (https://metrika.yandex.ru) — посещения, страны/города, устройства, карта кликов и Вебвизор → поле `yandexMetricaId`.
+2. **GoatCounter** (https://www.goatcounter.com) — минималистичная и приватная статистика без cookie-баннера → поле `goatcounterCode`.
+3. **Google Analytics 4** (https://analytics.google.com) — подробные отчёты по событиям и географии → поле `ga4MeasurementId`.
 
 ## Как запустить локально
 ```bash
