@@ -577,5 +577,117 @@ export const LOCATION_PHOTOS = {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/101PzaPopolo.jpg/500px-101PzaPopolo.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
       "caption": "Via del Corso from Piazza del Popolo"
     }
+  ],
+  "rt-condotti": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Dolce_%26_Gabbana%2C_Via_dei_Condotti_%2846129645824%29.jpg/1280px-Dolce_%26_Gabbana%2C_Via_dei_Condotti_%2846129645824%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "Виа дей Кондотти (Via dei Condotti)"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Via_dei_Condotti_-_panoramio.jpg/1280px-Via_dei_Condotti_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "View of Via dei Condotti"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Fontana.della.barcaccia.arp.jpg/1280px-Fontana.della.barcaccia.arp.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "Via Condotti from the Spanish Steps"
+    }
+  ],
+  "rt-aranci": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Giardino_degli_Aranci.JPG/1280px-Giardino_degli_Aranci.JPG?utm_source=it.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "Апельсиновый сад (Giardino degli Aranci)"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Fontana_del_Mascherone_di_Santa_Sabina.jpg/1280px-Fontana_del_Mascherone_di_Santa_Sabina.jpg?utm_source=it.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "Fontana all'ingresso, in Piazza Pietro d'Illiria"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/TargaFiorentini.jpg/1280px-TargaFiorentini.jpg?utm_source=it.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "Targa commemorativa dedicata a Fiorenzo Fiorentini"
+    }
+  ],
+  "rt-tiberina": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Isola_Tiberina%2C_Rome_%2824824736817%29.jpg/1280px-Isola_Tiberina%2C_Rome_%2824824736817%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "Остров Тиберина (Isola Tiberina)"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Tiber_in_flood_2.jpg/1280px-Tiber_in_flood_2.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "A view on 13 December 2008 when the Tiber reached its highest level in 40 years"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Tiberina_hh.jpg/1280px-Tiberina_hh.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "The Western end of Isola Tiberina. The travertine stone gives a distinctive trireme shape."
+    }
+  ],
+  "rt-trastevere": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/01_Santa_Maria_in_Trastevere_Facade.jpg/1280px-01_Santa_Maria_in_Trastevere_Facade.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "Санта-Мария-ин-Трастевере"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/SMTrastevereGBFaldaengr.jpg/500px-SMTrastevereGBFaldaengr.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "Piazza di S. Maria in Trastevere as it was at the end of the 17th century (G.B. Falda, engraving)"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/01_Santa_Maria_in_Trastevere_Nave.jpg/1280px-01_Santa_Maria_in_Trastevere_Nave.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "Nave featuring Domenichino's ceiling"
+    }
+  ],
+  "rt-forum": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Foro_Romano_Musei_Capitolini_Roma.jpg/1280px-Foro_Romano_Musei_Capitolini_Roma.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "Римский форум и Палатин"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Forum_romanum_6k_%285760x2097%29.jpg/1280px-Forum_romanum_6k_%285760x2097%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "Римский форум и Палатин"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Parte_di_fregio_con_minotauro_e_felini%2C_600-550_ac_ca.%2C_da_regia%2C_foro_romano_%28antiquarium_del_foro%29_02.JPG/1280px-Parte_di_fregio_con_minotauro_e_felini%2C_600-550_ac_ca.%2C_da_regia%2C_foro_romano_%28antiquarium_del_foro%29_02.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "Fragment of a terracotta frieze plaque from the Regia at the east end of the Forum showing a minotaur and felines, c. 600–550 BC, Antiquariu"
+    }
+  ],
+  "rt-campidoglio": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Piazza_del_Campidoglio_2015.jpg/1280px-Piazza_del_Campidoglio_2015.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "Капитолийская площадь"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/View_of_the_Campidoglio_as_re-designed_by_Michelangelo_from_the_%27Speculum_Romanae_Magnificentiae%27_MET_DP844272.jpg/1280px-View_of_the_Campidoglio_as_re-designed_by_Michelangelo_from_the_%27Speculum_Romanae_Magnificentiae%27_MET_DP844272.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "Michelangelo's redesign of the ancient Capitoline Hill included a complex spiralling pavement with a star at its centre."
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Marcus_Aurelius_Capitoline_Hill_September_2015-1.jpg/1280px-Marcus_Aurelius_Capitoline_Hill_September_2015-1.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "The equestrian statue of Marcus Aurelius, in the center of the Piazza del Campidoglio"
+    }
+  ],
+  "rt-marcello": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Teatro_di_Marcello_intero.jpg/1280px-Teatro_di_Marcello_intero.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "Театр Марцелла"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/SoutherCircusFlaminiusInRomeByGismondi.jpg/330px-SoutherCircusFlaminiusInRomeByGismondi.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "A detail of Gismondi's scale model of ancient Rome at the Museum of Roman Civilization, showing the Theatre of Marcellus between the Circus "
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/923RomaTeatroMarcello.JPG/500px-923RomaTeatroMarcello.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "End section, showing later redevelopment"
+    }
+  ],
+  "rt-argentina": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Curia_of_Pompey.jpg/1280px-Curia_of_Pompey.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "Ларго ди Торре Арджентина"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/PICT0510_-_Largo_di_Torre_Argentina.jpg/960px-PICT0510_-_Largo_di_Torre_Argentina.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "Ларго ди Торре Арджентина"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Rome_the_sacred_area_of_largo_argentina_20050922.jpg/960px-Rome_the_sacred_area_of_largo_argentina_20050922.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "caption": "Ларго ди Торре Арджентина"
+    }
   ]
 };

@@ -67,6 +67,15 @@ LOCATION_WIKI_MAP = {
     'gb-colosseo': ([('en', 'Colosseum'), ('it', 'Colosseo')], 'Колизей и Piazza del Colosseo'),
     'fx-sant-angelo': ([('en', "Ponte_Sant'Angelo"), ('en', "Castel_Sant'Angelo")], 'Мост и Замок Святого Ангела'),
     'fx-corso': ([('en', 'Via_del_Corso'), ('en', 'Piazza_Colonna')], 'Виа дель Корсо и Ларго Киджи'),
+    # Route-only landmarks (8)
+    'rt-condotti': ([('en', 'Via_dei_Condotti'), ('it', 'Via_dei_Condotti')], 'Виа дей Кондотти (Via dei Condotti)'),
+    'rt-aranci': ([('en', 'Savello_Park'), ('it', 'Giardino_degli_Aranci')], 'Апельсиновый сад (Giardino degli Aranci)'),
+    'rt-tiberina': ([('en', 'Tiber_Island'), ('it', 'Isola_Tiberina')], 'Остров Тиберина (Isola Tiberina)'),
+    'rt-trastevere': ([('en', 'Santa_Maria_in_Trastevere'), ('en', 'Trastevere')], 'Санта-Мария-ин-Трастевере'),
+    'rt-forum': ([('en', 'Roman_Forum'), ('en', 'Palatine_Hill')], 'Римский форум и Палатин'),
+    'rt-campidoglio': ([('en', 'Piazza_del_Campidoglio'), ('en', 'Capitoline_Hill')], 'Капитолийская площадь'),
+    'rt-marcello': ([('en', 'Theatre_of_Marcellus'), ('it', 'Teatro_di_Marcello')], 'Театр Марцелла'),
+    'rt-argentina': ([('en', 'Largo_di_Torre_Argentina'), ('it', 'Area_sacra_di_Largo_Argentina')], 'Ларго ди Торре Арджентина'),
 }
 
 SKIP_KEYWORDS = (

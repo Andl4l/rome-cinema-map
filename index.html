@@ -3,11 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Кинокарта Рима — места съёмок из списка Кинопоиска</title>
+    <title>Кинокарта Рима — места съёмок и маршруты</title>
     <meta
       name="description"
-      content="Интерактивная карта и таблица мест в Риме, где снимались фильмы из списка Кинопоиска и культовое кино о Риме (15 фильмов · 42 локации)."
+      content="Интерактивная кинокарта Рима и путеводитель по пешим маршрутам: места съёмок, фото, факты, новогодний маршрут, RU/EN и тёмная тема."
     />
+
+    <script>
+      // Prevent flash of wrong theme before first paint
+      (function () {
+        try {
+          var pref = localStorage.getItem('rome_cinema_theme') || 'auto';
+          var isDark =
+            pref === 'dark' ||
+            (pref === 'auto' &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,169 +52,227 @@
   <body>
     <header class="site-header">
       <div class="header-brand">
-        <span class="eyebrow">ROMA · CINEMA · ARCHIVE</span>
-        <h1>Кинокарта Рима</h1>
-        <p class="subtitle">
-          Локации съёмок, факты об актёрах и ссылки на сцены по твоему экспорту Кинопоиска
+        <span class="eyebrow" id="hdr-eyebrow">ROMA · CINEMA · GUIDES</span>
+        <h1 id="hdr-title">Кинокарта Рима</h1>
+        <p class="subtitle" id="hdr-subtitle">
+          Места съёмок фильмов, факты об актёрах, фото и пешие маршруты по Вечному городу
         </p>
+
+        <nav class="section-tabs" id="section-tabs" aria-label="Разделы сайта">
+          <button
+            type="button"
+            class="section-tab is-active"
+            data-section="cinema"
+            aria-pressed="true"
+            id="tab-cinema"
+          >
+            🎬 Кинокарта
+          </button>
+          <button
+            type="button"
+            class="section-tab"
+            data-section="routes"
+            aria-pressed="false"
+            id="tab-routes"
+          >
+            🧭 Маршруты и гиды
+          </button>
+        </nav>
       </div>
 
       <div class="header-actions">
-        <div class="stats-pill" id="stats-pill" aria-live="polite">
-          <span><strong id="visible-films-count">15</strong> фильмов</span>
-          <span class="sep">·</span>
-          <span><strong id="visible-count">42</strong> локации</span>
-          <span class="sep">·</span>
-          <span class="stats-sub">8 смотрел · 7 новых</span>
-        </div>
-
-        <div class="action-row">
-          <div class="segmented" role="group" aria-label="Режим отображения">
-            <button type="button" data-view="both" class="is-active" aria-pressed="true">
-              Всё вместе
-            </button>
-            <button type="button" data-view="map" aria-pressed="false">Карта</button>
-            <button type="button" data-view="table" aria-pressed="false">Таблица</button>
+        <div class="utility-row">
+          <div class="lang-switch" id="lang-switch" role="group" aria-label="Язык / Language">
+            <button type="button" data-lang="ru" class="is-active" aria-pressed="true">RU</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
           </div>
 
           <button
             type="button"
             class="btn-ghost"
             id="theme-toggle"
-            aria-pressed="false"
-            title="Переключить стиль подложки карты"
+            title="Тема оформления (Авто по системе / Светлая / Тёмная)"
           >
-            Тёмная карта
+            ◐ Авто
           </button>
 
           <button type="button" class="btn-accent-outline" id="open-honorary">
             Фильмы-обманки (5)
           </button>
         </div>
+
+        <div class="action-row" id="cinema-header-controls">
+          <div class="stats-pill" id="stats-pill" aria-live="polite">
+            <span><strong id="visible-films-count">15</strong> <span id="lbl-stats-films">фильмов</span></span>
+            <span class="sep">·</span>
+            <span><strong id="visible-count">42</strong> <span id="lbl-stats-locs">локаций</span></span>
+            <span class="sep">·</span>
+            <span class="stats-sub" id="lbl-stats-sub">8 смотрел · 7 новых</span>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Режим отображения">
+            <button type="button" data-view="both" class="is-active" aria-pressed="true" id="btn-view-both">
+              Всё вместе
+            </button>
+            <button type="button" data-view="map" aria-pressed="false" id="btn-view-map">Карта</button>
+            <button type="button" data-view="table" aria-pressed="false" id="btn-view-table">Таблица</button>
+          </div>
+        </div>
       </div>
     </header>
 
-    <section class="controls-bar" aria-label="Фильтры и поиск">
-      <div class="controls-top">
-        <div class="watch-filter" id="watch-filter" role="group" aria-label="Статус просмотра">
-          <button type="button" data-watch="all" class="is-active" aria-pressed="true">
-            Все <span class="wf-count">15</span>
-          </button>
-          <button type="button" data-watch="watched" aria-pressed="false">
-            Я смотрел <span class="wf-count">8</span>
-          </button>
-          <button type="button" data-watch="unwatched" aria-pressed="false">
-            Не смотрел <span class="wf-count">7</span>
-          </button>
-        </div>
-
-        <label class="search-field">
-          <span class="sr-only">Поиск по фильмам, актёрам и улицам</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-3.5-3.5" />
-          </svg>
-          <input
-            type="search"
-            id="search-input"
-            placeholder="Поиск: фильм, актёр, улица, сцена…"
-            autocomplete="off"
-          />
-        </label>
-
-        <div class="category-chips" id="category-chips" role="group" aria-label="Тип локации"></div>
-
-        <button type="button" class="btn-ghost btn-sm" id="reset-view">
-          Весь Рим
-        </button>
-      </div>
-
-      <div class="film-chips" id="film-chips" role="group" aria-label="Фильтр по фильмам"></div>
-    </section>
-
-    <main class="workspace" id="workspace" data-view="both">
-      <section class="map-section" id="map-section" aria-label="Интерактивная карта Рима">
-        <div class="map-wrapper">
-          <div id="map" role="application" aria-label="Карта точек съёмок в Риме"></div>
-          <div class="map-hint" id="map-hint">
-            Наведи на пин для превью · кликни, чтобы приблизить и открыть факты
-          </div>
-          <div class="map-empty" id="map-empty" hidden>
-            <p>По текущим фильтрам точек не нашлось.</p>
-            <button type="button" class="btn-primary" id="empty-reset">Сбросить фильтры</button>
-          </div>
-        </div>
-
-        <aside
-          class="detail-drawer"
-          id="detail-drawer"
-          aria-label="Подробности о локации"
-          hidden
-        >
-          <div class="drawer-header">
-            <div class="drawer-badges" id="drawer-badges"></div>
-            <button
-              type="button"
-              class="drawer-close"
-              id="drawer-close"
-              aria-label="Закрыть карточку локации"
-            >
-              ×
+    <!-- CINEMA SECTION -->
+    <div id="cinema-section">
+      <section class="controls-bar" aria-label="Фильтры и поиск">
+        <div class="controls-top">
+          <div class="watch-filter" id="watch-filter" role="group" aria-label="Статус просмотра">
+            <button type="button" data-watch="all" class="is-active" aria-pressed="true">
+              <span id="lbl-watch-all">Все</span> <span class="wf-count">15</span>
+            </button>
+            <button type="button" data-watch="watched" aria-pressed="false">
+              <span id="lbl-watch-watched">Я смотрел</span> <span class="wf-count">8</span>
+            </button>
+            <button type="button" data-watch="unwatched" aria-pressed="false">
+              <span id="lbl-watch-unwatched">Не смотрел</span> <span class="wf-count">7</span>
             </button>
           </div>
 
-          <div class="drawer-body" id="drawer-body"></div>
-        </aside>
+          <label class="search-field">
+            <span class="sr-only">Поиск по фильмам, актёрам и улицам</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Поиск: фильм, актёр, улица, сцена…"
+              autocomplete="off"
+            />
+          </label>
+
+          <div class="category-chips" id="category-chips" role="group" aria-label="Тип локации"></div>
+
+          <button type="button" class="btn-ghost btn-sm" id="reset-view">
+            Весь Рим
+          </button>
+        </div>
+
+        <div class="film-chips" id="film-chips" role="group" aria-label="Фильтр по фильмам"></div>
       </section>
 
-      <section class="table-section" id="table-section" aria-labelledby="table-heading">
-        <div class="table-header">
-          <div>
-            <h2 id="table-heading">Все локации и фильмы</h2>
-            <p class="table-caption" id="table-caption">
-              Нажми на строку или кнопку «На карте», чтобы перелететь к точке
-            </p>
+      <main class="workspace" id="workspace" data-view="both">
+        <section class="map-section" id="map-section" aria-label="Интерактивная карта Рима">
+          <div class="map-wrapper">
+            <div id="map" role="application" aria-label="Карта точек съёмок в Риме"></div>
+            <div class="map-hint" id="map-hint">
+              Наведи на пин для превью · кликни, чтобы приблизить и открыть факты
+            </div>
+            <div class="map-empty" id="map-empty" hidden>
+              <p id="lbl-empty-msg">По текущим фильтрам точек не нашлось.</p>
+              <button type="button" class="btn-primary" id="empty-reset">Сбросить фильтры</button>
+            </div>
+          </div>
+
+          <aside
+            class="detail-drawer"
+            id="detail-drawer"
+            aria-label="Подробности о локации"
+            hidden
+          >
+            <div class="drawer-header">
+              <div class="drawer-badges" id="drawer-badges"></div>
+              <button
+                type="button"
+                class="drawer-close"
+                id="drawer-close"
+                aria-label="Закрыть карточку локации"
+              >
+                ×
+              </button>
+            </div>
+
+            <div class="drawer-body" id="drawer-body"></div>
+          </aside>
+        </section>
+
+        <section class="table-section" id="table-section" aria-labelledby="table-heading">
+          <div class="table-header">
+            <div>
+              <h2 id="table-heading">Все локации и фильмы</h2>
+              <p class="table-caption" id="table-caption"></p>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="cinema-table" id="cinema-table">
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <button type="button" class="sort-btn" data-sort="film">
+                      <span id="th-film">Фильм</span> <span class="sort-ind" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col" class="col-rating">
+                    <button type="button" class="sort-btn" data-sort="rating">
+                      <span id="th-kp">КП</span> <span class="sort-ind" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col" id="th-cast">Режиссёр и актёры</th>
+                  <th scope="col">
+                    <button type="button" class="sort-btn" data-sort="location">
+                      <span id="th-location">Локация в Риме</span> <span class="sort-ind" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col" id="th-scene">Сцена</th>
+                  <th scope="col" class="col-actions" id="th-actions">Действия</th>
+                </tr>
+              </thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ROUTES & GUIDES SECTION -->
+    <main class="workspace routes-workspace" id="routes-workspace" hidden>
+      <section class="routes-intro">
+        <div>
+          <span class="eyebrow" id="routes-eyebrow">ПЕШИЕ ПРОГУЛКИ ПО РИМУ</span>
+          <h2 id="routes-title">Маршруты и гиды по чекпоинтам</h2>
+          <p class="subtitle" id="routes-subtitle">
+            Выбери маршрут, переходи по точкам 1 → 6, читай истории и открывай готовый путь в Google Maps
+          </p>
+        </div>
+      </section>
+
+      <div class="route-cards" id="route-cards" role="group" aria-label="Выбор маршрута"></div>
+
+      <section class="route-summary-bar" id="route-summary-bar"></section>
+
+      <section class="route-map-section">
+        <div class="map-wrapper route-map-wrapper">
+          <div id="route-map" role="application" aria-label="Карта пешеходного маршрута по Риму"></div>
+          <div class="map-hint" id="route-map-hint">
+            Наведи на номер для фото · кликни на чекпоинт, чтобы открыть историю
           </div>
         </div>
 
-        <div class="table-scroll">
-          <table class="cinema-table" id="cinema-table">
-            <thead>
-              <tr>
-                <th scope="col">
-                  <button type="button" class="sort-btn" data-sort="film">
-                    Фильм <span class="sort-ind" aria-hidden="true"></span>
-                  </button>
-                </th>
-                <th scope="col" class="col-rating">
-                  <button type="button" class="sort-btn" data-sort="rating">
-                    КП <span class="sort-ind" aria-hidden="true"></span>
-                  </button>
-                </th>
-                <th scope="col">Режиссёр и актёры</th>
-                <th scope="col">
-                  <button type="button" class="sort-btn" data-sort="location">
-                    Локация в Риме <span class="sort-ind" aria-hidden="true"></span>
-                  </button>
-                </th>
-                <th scope="col">Сцена</th>
-                <th scope="col" class="col-actions">Действия</th>
-              </tr>
-            </thead>
-            <tbody id="table-body"></tbody>
-          </table>
-        </div>
+        <aside class="detail-drawer route-drawer" aria-label="Чекпоинт маршрута">
+          <div class="route-steps-strip" id="route-steps-strip" role="group" aria-label="Чекпоинты"></div>
+          <div class="drawer-body" id="route-drawer-body"></div>
+        </aside>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>
-        Просмотренные фильмы сверены по экспорту <code>kinopoisk_export_1798467781108.json</code>
-        (407 записей, 8 в Риме). Картография: OpenStreetMap. Фото: Wikimedia Commons.
+      <p id="footer-main">
+        Просмотренные фильмы сверены по экспорту kinopoisk_export_1798467781108.json (407 записей,
+        8 в Риме). Картография: OpenStreetMap. Фото: Wikimedia Commons.
       </p>
-      <p class="footer-note">
-        Совет: для поездок по Риму в каждой карточке есть прямая кнопка Google Maps и точный поиск
-        эпизода на YouTube.
+      <p class="footer-note" id="footer-tip">
+        Совет: в карточке каждой точки и маршрута есть прямые кнопки Google Maps для прогулки по Риму.
       </p>
     </footer>
 
@@ -207,54 +280,31 @@
       <div class="dialog-inner">
         <div class="dialog-header">
           <div>
-            <span class="eyebrow">НЕ ВОШЛИ НА КАРТУ</span>
+            <span class="eyebrow" id="honorary-eyebrow">НЕ ВОШЛИ НА КАРТУ</span>
             <h2 id="honorary-title">Фильмы-обманки из твоего списка</h2>
           </div>
-          <button
-            type="button"
-            class="drawer-close"
-            id="dialog-close"
-            aria-label="Закрыть окно"
-          >
+          <button type="button" class="drawer-close" id="dialog-close" aria-label="Закрыть окно">
             ×
           </button>
         </div>
-        <p class="dialog-lead">
-          Эти фильмы легко принять за «римские» по сюжету или названию, но на самом деле их снимали
-          совсем в других городах:
-        </p>
+        <p class="dialog-lead" id="honorary-lead"></p>
         <div class="honorary-list" id="honorary-list"></div>
       </div>
     </dialog>
 
     <dialog class="lightbox-dialog" id="lightbox-dialog" aria-label="Просмотр фотографии">
       <div class="lightbox-inner">
-        <button
-          type="button"
-          class="lightbox-close"
-          id="lightbox-close"
-          aria-label="Закрыть просмотр фото"
-        >
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Закрыть просмотр фото">
           ×
         </button>
-        <button
-          type="button"
-          class="lightbox-nav lightbox-prev"
-          id="lightbox-prev"
-          aria-label="Предыдущее фото"
-        >
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Предыдущее фото">
           ‹
         </button>
         <figure class="lightbox-figure">
           <img id="lightbox-img" src="" alt="" />
           <figcaption id="lightbox-caption"></figcaption>
         </figure>
-        <button
-          type="button"
-          class="lightbox-nav lightbox-next"
-          id="lightbox-next"
-          aria-label="Следующее фото"
-        >
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Следующее фото">
           ›
         </button>
       </div>
