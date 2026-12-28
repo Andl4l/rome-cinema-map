@@ -125,7 +125,7 @@ export const LOCATION_PHOTOS = {
       }
     },
     {
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Maarten_van_Heemskerck_-_Rome%2C_the_Colosseum.jpg/1280px-Maarten_van_Heemskerck_-_Rome%2C_the_Colosseum.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Rom_Colosseum_Sept_2021_3.jpg/1280px-Rom_Colosseum_Sept_2021_3.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
       "kind": "place",
       "caption": {
         "ru": "Квартал у Колизея и Via Vittorino da Feltre (реальное место)",
@@ -1035,7 +1035,7 @@ export const LOCATION_PHOTOS = {
       }
     },
     {
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Maarten_van_Heemskerck_-_Rome%2C_the_Colosseum.jpg/1280px-Maarten_van_Heemskerck_-_Rome%2C_the_Colosseum.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Rom_Colosseum_Sept_2021_3.jpg/1280px-Rom_Colosseum_Sept_2021_3.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
       "kind": "place",
       "caption": {
         "ru": "Колизей и Piazza del Colosseo (реальное место)",
