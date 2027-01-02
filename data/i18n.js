@@ -77,7 +77,7 @@ export const UI_STRINGS = {
     routesEyebrow: 'ПЕШИЕ ПРОГУЛКИ ПО РИМУ',
     routesTitle: 'Маршруты и гиды по чекпоинтам',
     routesSubtitle:
-      'Выбери маршрут, переходи по точкам 1 → 6, читай истории и открывай готовый путь в Google Maps',
+      'Выбери маршрут, переходи по точкам по порядку, читай истории и открывай готовый путь в Google Maps',
     routeCheckpoints: 'точек',
     routeKm: 'км',
     routeMin: 'мин',
@@ -169,7 +169,7 @@ export const UI_STRINGS = {
     routesEyebrow: 'WALKING GUIDES IN ROME',
     routesTitle: 'Curated Routes & Checkpoints',
     routesSubtitle:
-      'Pick a route, step through checkpoints 1 → 6, read stories, browse photos, and launch turn-by-turn directions',
+      'Pick a route, step through checkpoints step by step, read stories, browse photos, and launch turn-by-turn directions',
     routeCheckpoints: 'stops',
     routeKm: 'km',
     routeMin: 'min',

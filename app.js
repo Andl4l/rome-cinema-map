@@ -1349,6 +1349,18 @@ applyStaticStrings();
 renderHonoraryDialog();
 renderCinemaAll({ fitMap: false });
 
+const urlParams = new URLSearchParams(window.location.search);
+const tabParam = urlParams.get('tab');
+const routeParam = urlParams.get('route');
+if (routeParam && ROUTES.some((r) => r.id === routeParam)) {
+  state.selectedRouteId = routeParam;
+  state.selectedCheckpointIdx = 0;
+  state.routeCarouselIndex = 0;
+  switchSection('routes');
+} else if (tabParam === 'routes') {
+  switchSection('routes');
+}
+
 window.__ROME_CINEMA__ = {
   meta: EXPORT_META,
   filmsCount: FILMS.length,
